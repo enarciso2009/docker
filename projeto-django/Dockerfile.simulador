@@ -1,0 +1,13 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Precisamos da biblioteca "requests" para o robô funcionar
+RUN pip install requests 
+
+RUN pip install --upgrade pip 
+
+COPY simulador.py .
+
+CMD ["python", "simulador.py"]
+

@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    restart: always
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./prometheus_data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    network_mode: "host"
+
+  grafana:
+    image: grafana/grafana
+    container_name: grafana
+    restart: always
+    volumes:
+      - ./grafana_data:/var/lib/grafana
+      - ./provisioning/dashboard/dashboard.yaml:/etc/grafana/provisioning/dashboards.yaml
+      - ./dashboard:/etc/grafana/provisioning/dashboard
+    network_mode: "host"
+
+  node-exporter:
+    image: prom/node-exporter
+    container_name: node-exporter
+    restart: always
+    network_mode: "host"
+
+  django:
+    image: meu-django-monitorado
+    container_name: django-app
+    restart: always
+    network_mode: "host"
+
+  simulador:
+    build:
+      context: ../projeto-django
+      dockerfile: Dockerfile.simulador
+    container_name: simulador-trafego
+    restart: always
+    network_mode: "host"
+    environment: 
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      - django
+

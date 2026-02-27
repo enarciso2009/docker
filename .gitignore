@@ -1,0 +1,14 @@
+# Python 
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Docker/Monitoramento (Não suba os dados brutos, apenas as configs)
+monitoramento/grafana_data/
+monitoramento/prometheus_data/
+
+# Banco de Dados
+postgres_data/
+
