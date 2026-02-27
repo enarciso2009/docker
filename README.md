@@ -58,6 +58,7 @@ Acesse os serviços:
 
 📸 Preview do Dashboard
 
-<img alt="Captura de tela de 2026-02-27 20-29-57.png" height="800" src="../../../../Imagens/Capturas%20de%20tela/Captura%20de%20tela%20de%202026-02-27%2020-29-57.png" width="600"/>
+<img width="1609" height="902" alt="Captura de tela de 2026-02-27 20-29-57" src="https://github.com/user-attachments/assets/93f975de-0853-4b3c-9f96-c0825197be55" />
+---
 
-Desenvolvido por [Seu Nome] - Conecte-se comigo no LinkedIn
+Desenvolvido por Everton Narciso 
